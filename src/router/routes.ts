@@ -4,7 +4,7 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/',
     component: () => import('@/pages/IndexPage.vue'),
-    meta: { lang: 'pt-BR' },
+    meta: { lang: 'en-US' },
   },
   {
     path: '/pt',
