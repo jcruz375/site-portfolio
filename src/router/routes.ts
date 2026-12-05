@@ -3,15 +3,19 @@ import type { RouteRecordRaw } from 'vue-router';
 const routes: RouteRecordRaw[] = [
   {
     path: '/',
-    component: () => import('@/layouts/MainLayout.vue'),
-    children: [
-      { path: '', component: () => import('@/pages/IndexPage.vue') },
-      { path: 'second', component: () => import('@/pages/SecondPage.vue') },
-    ],
+    component: () => import('@/pages/IndexPage.vue'),
+    meta: { lang: 'pt-BR' },
   },
-
-  // Always leave this as last one,
-  // but you can also remove it
+  {
+    path: '/pt',
+    component: () => import('@/pages/IndexPage.vue'),
+    meta: { lang: 'pt-BR' },
+  },
+  {
+    path: '/en',
+    component: () => import('@/pages/IndexPage.vue'),
+    meta: { lang: 'en-US' },
+  },
   {
     path: '/:catchAll(.*)*',
     component: () => import('@/pages/ErrorNotFound.vue'),

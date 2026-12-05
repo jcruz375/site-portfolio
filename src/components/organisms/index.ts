@@ -1,0 +1,12 @@
+export { default as TheSidebar } from './TheSidebar/TheSidebar.vue';
+export { default as HeroSection } from './HeroSection/HeroSection.vue';
+export { default as ProjectsSection } from './ProjectsSection/ProjectsSection.vue';
+export { default as ExperienceSection } from './ExperienceSection/ExperienceSection.vue';
+export { default as StackSection } from './StackSection/StackSection.vue';
+export { default as EducationSection } from './EducationSection/EducationSection.vue';
+export type { ISidebarFilterItem, ITheSidebarEmits } from './TheSidebar/props';
+export type { IHeroSectionProps } from './HeroSection/props';
+export type { IProjectsSectionProps } from './ProjectsSection/props';
+export type { IExperienceSectionProps } from './ExperienceSection/props';
+export type { IStackSectionProps } from './StackSection/props';
+export type { IEducationSectionProps } from './EducationSection/props';
