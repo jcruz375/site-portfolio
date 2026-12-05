@@ -132,7 +132,7 @@ const handleScrollToSection = (sectionId: TSectionId): void => {
   <aside class="the-sidebar">
     <BaseCard padding="md" class="the-sidebar__card">
       <div class="the-sidebar__identity">
-        <h1 class="the-sidebar__name">{{ t('sidebar.name') }}</h1>
+        <p class="the-sidebar__name">{{ t('sidebar.name') }}</p>
         <p class="the-sidebar__role">{{ t('sidebar.role') }}</p>
       </div>
 

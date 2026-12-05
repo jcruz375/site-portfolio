@@ -1,0 +1,30 @@
+# João Cruz — Full-Stack Developer (Front-End & Scalable Architecture)
+
+> Full-Stack Developer based in São Paulo, Brazil (Remote), with 5+ years of experience building scalable web applications, production AI/RAG systems, and operating SaaS products.
+
+## Key Metrics
+- **Experience**: 5+ years in full-stack web engineering
+- **Scale**: 70+ high-traffic campaign platforms delivered (Unilever, Mondelēz, BMG, Natura, Bauducco, BIC, Hisense, PayJoy)
+- **Performance**: -80% local startup/build time after migrating legacy Webpack setups to Vite
+
+## Core Technical Stack
+- **Front-End**: Vue 3, Quasar, React, Next.js, TypeScript, Tailwind CSS, Vite, GSAP
+- **Back-End**: Laravel 10/12 (PHP 8, Actions/DTOs), Node.js, REST APIs
+- **AI & RAG in Production**: RAG pipelines, guardrails, token telemetry, MCP integrations, embeddable AI widgets
+- **Data & Infrastructure**: PostgreSQL, MySQL, MongoDB, Redis (queues/workers), Docker, CI/CD
+
+## Featured Production Projects
+- **ProBet Manager**: Founder & sole developer/operator of a bankroll management and sports analytics SaaS in production (`Vue 3`, `Quasar`, `Laravel 12`, `PostgreSQL`, `Redis`, `Docker`). URL: https://app.probetmanager.com.br
+- **Plataforma de Atendimento IA Embed (RAG)**: Production AI customer support platform with embeddable widget, RAG, guardrails, and token telemetry at ENC Interativa.
+- **High-Scale Brand Campaigns & PWAs**: 70+ platforms for Unilever, Mondelēz, Natura, Avon, Bauducco, BIC, Hisense, PayJoy, and Heliar.
+
+## Experience & Education
+- **Full-Stack Developer**: ENC Interativa, NeoPDV Digital, Stone
+- **Languages**: Portuguese (Native), English
+
+## Canonical Pages & Contact
+- **Portfolio (PT-BR)**: https://joaovitorcruz-dev-verse.vercel.app/pt
+- **Portfolio (EN-US)**: https://joaovitorcruz-dev-verse.vercel.app/en
+- **GitHub**: https://github.com/jcruz375
+- **LinkedIn**: https://linkedin.com/in/joao-cruz375
+- **Email**: joaocruz375@gmail.com

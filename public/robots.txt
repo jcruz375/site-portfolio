@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://joaovitorcruz-dev-verse.vercel.app/sitemap.xml

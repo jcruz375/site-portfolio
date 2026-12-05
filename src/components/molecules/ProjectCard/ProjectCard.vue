@@ -43,10 +43,12 @@ const coverDotClass = computed<string>(
 <template>
   <article :class="cardClass" data-parallax-pin :data-cursor-label="props.cursorLabel">
     <template v-if="hasBanner">
-      <div class="project-card__bg-layer" data-parallax-banner aria-hidden="true">
+      <div class="project-card__bg-layer" data-parallax-banner>
         <img
           :src="props.project.banner"
           :alt="props.project.title"
+          width="640"
+          height="400"
           loading="lazy"
           decoding="async"
           class="project-card__bg-image"

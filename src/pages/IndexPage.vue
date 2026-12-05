@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { storeToRefs } from 'pinia';
+import { useMeta } from 'quasar';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import { BaseCustomCursor, BaseScrollProgress } from '@/components/atoms';
@@ -18,6 +19,7 @@ import { usePortfolioStore } from '@/stores/portfolio';
 import {
   LOCALES,
   LOCALE_ROUTES,
+  PORTFOLIO_LINKS,
   SECTION_IDS,
   SECTION_INDICES,
 } from '@/stores/portfolio/constants';
@@ -53,11 +55,133 @@ const filteredExperiences = computed<IExperience[]>(() =>
   portfolioStore.FILTER_EXPERIENCES(allExperiences.value),
 );
 
+const canonicalUrl = computed<string>(() =>
+  CURRENT_LOCALE.value === LOCALES.EN_US
+    ? `${PORTFOLIO_LINKS.PORTFOLIO_URL}/en`
+    : `${PORTFOLIO_LINKS.PORTFOLIO_URL}/`,
+);
+
+const ogLocale = computed<string>(() =>
+  CURRENT_LOCALE.value === LOCALES.EN_US ? 'en_US' : 'pt_BR',
+);
+
+const structuredData = computed<Record<string, unknown>>(() => ({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${PORTFOLIO_LINKS.PORTFOLIO_URL}/#person`,
+      name: 'João Cruz',
+      jobTitle: 'Full-Stack Developer',
+      description: i18n.t('meta.description'),
+      url: PORTFOLIO_LINKS.PORTFOLIO_URL,
+      email: PORTFOLIO_LINKS.EMAIL,
+      sameAs: [PORTFOLIO_LINKS.GITHUB_URL, PORTFOLIO_LINKS.LINKEDIN_URL],
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'São Paulo',
+        addressRegion: 'SP',
+        addressCountry: 'BR',
+      },
+      knowsAbout: [
+        'Vue.js',
+        'Quasar',
+        'React',
+        'Next.js',
+        'TypeScript',
+        'Laravel',
+        'PHP',
+        'Node.js',
+        'PostgreSQL',
+        'Redis',
+        'Docker',
+        'RAG',
+        'AI Systems',
+      ],
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${canonicalUrl.value}#profilepage`,
+      url: canonicalUrl.value,
+      name: i18n.t('meta.title'),
+      description: i18n.t('meta.description'),
+      inLanguage: CURRENT_LOCALE.value,
+      dateModified: '2026-12-04',
+      mainEntity: {
+        '@id': `${PORTFOLIO_LINKS.PORTFOLIO_URL}/#person`,
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${PORTFOLIO_LINKS.PORTFOLIO_URL}/#website`,
+      url: PORTFOLIO_LINKS.PORTFOLIO_URL,
+      name: 'João Cruz — Portfolio',
+      inLanguage: [LOCALES.PT_BR, LOCALES.EN_US],
+      publisher: {
+        '@id': `${PORTFOLIO_LINKS.PORTFOLIO_URL}/#person`,
+      },
+    },
+  ],
+}));
+
+useMeta(() => ({
+  htmlAttr: {
+    lang: CURRENT_LOCALE.value,
+  },
+  title: i18n.t('meta.title'),
+  meta: {
+    description: { name: 'description', content: i18n.t('meta.description') },
+    robots: { name: 'robots', content: 'index, follow' },
+    ogType: { property: 'og:type', content: 'profile' },
+    ogTitle: { property: 'og:title', content: i18n.t('meta.title') },
+    ogDescription: { property: 'og:description', content: i18n.t('meta.description') },
+    ogUrl: { property: 'og:url', content: canonicalUrl.value },
+    ogLocale: { property: 'og:locale', content: ogLocale.value },
+    ogImage: {
+      property: 'og:image',
+      content: `${PORTFOLIO_LINKS.PORTFOLIO_URL}/og-image.jpg`,
+    },
+    twitterCard: { name: 'twitter:card', content: 'summary_large_image' },
+    twitterTitle: { name: 'twitter:title', content: i18n.t('meta.title') },
+    twitterDescription: { name: 'twitter:description', content: i18n.t('meta.description') },
+    twitterImage: {
+      name: 'twitter:image',
+      content: `${PORTFOLIO_LINKS.PORTFOLIO_URL}/og-image.jpg`,
+    },
+  },
+  link: {
+    canonical: { rel: 'canonical', href: canonicalUrl.value },
+    alternatePt: {
+      rel: 'alternate',
+      hreflang: 'pt-BR',
+      href: `${PORTFOLIO_LINKS.PORTFOLIO_URL}/pt`,
+    },
+    alternateEn: {
+      rel: 'alternate',
+      hreflang: 'en-US',
+      href: `${PORTFOLIO_LINKS.PORTFOLIO_URL}/en`,
+    },
+    alternateDefault: {
+      rel: 'alternate',
+      hreflang: 'x-default',
+      href: `${PORTFOLIO_LINKS.PORTFOLIO_URL}/`,
+    },
+  },
+  script: {
+    ldJson: {
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify(structuredData.value),
+    },
+  },
+}));
+
 const syncLocale = (nextLocale: TLocaleCode): void => {
   i18n.locale.value = nextLocale;
   portfolioStore.SET_LOCALE(nextLocale);
-  document.documentElement.lang = nextLocale;
-  document.title = i18n.t('meta.title');
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = nextLocale;
+    document.title = i18n.t('meta.title');
+  }
 };
 
 const handleChangeLocale = (nextLocale: TLocaleCode): void => {

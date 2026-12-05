@@ -18,7 +18,7 @@ const props = defineProps<IHeroSectionProps>();
       <div class="hero-section__content">
         <span class="hero-section__eyebrow">{{ props.sectionIndex }} — {{ props.eyebrow }}</span>
         <p class="hero-section__tagline">{{ props.tagline }}</p>
-        <h2 id="hero-heading" class="hero-section__headline">{{ props.headline }}</h2>
+        <h1 id="hero-heading" class="hero-section__headline">{{ props.headline }}</h1>
         <p class="hero-section__summary">{{ props.summary }}</p>
       </div>
       <BaseSectionIndex :index="props.sectionIndex" class="hero-section__editorial" />

@@ -10,9 +10,9 @@ import type { IProject, TStackFilterKey } from '@/stores/portfolio/props';
 
 export default {
   meta: {
-    title: 'João Cruz — Full-Stack Developer (Front-End & Scalable Architecture)',
+    title: 'João Cruz — Full-Stack Developer | Vue, React & Laravel',
     description:
-      'Portfólio de João Cruz — Full-Stack Developer (Front-End & Scalable Architecture). Laravel & Vue.js | TypeScript | React & Next & Node | Scalable SaaS & High-Performance Architecture.',
+      'Desenvolvedor Full-Stack com 5+ anos em Vue 3, React, Next.js, Laravel e sistemas de IA/RAG em produção. Veja cases e entre em contato.',
   },
   cursor: {
     viewCase: 'Ver Case',
