@@ -43,7 +43,7 @@ const coverDotClass = computed<string>(
 <template>
   <article :class="cardClass" data-parallax-pin :data-cursor-label="props.cursorLabel">
     <template v-if="hasBanner">
-      <div class="project-card__bg-layer" data-parallax-banner>
+      <div class="project-card__media">
         <img
           :src="props.project.banner"
           :alt="props.project.title"
@@ -51,44 +51,42 @@ const coverDotClass = computed<string>(
           height="400"
           loading="lazy"
           decoding="async"
-          class="project-card__bg-image"
+          class="project-card__media-image"
         />
       </div>
-      <div class="project-card__scrim" aria-hidden="true" />
 
-      <div class="project-card__overlay">
-        <div class="project-card__overlay-top">
+      <div class="project-card__body">
+        <div class="project-card__cover-top">
           <BaseBadge :label="props.project.categoryLabel" :variant="badgeVariant" />
-          <a
-            v-if="hasUrl"
-            :href="props.project.url"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="project-card__action project-card__action--overlay"
-            :data-cursor-label="actionLabel"
-          >
-            <span>{{ actionLabel }}</span>
-            <BaseIcon :name="ICON_NAMES.ARROW_UP_RIGHT" size="sm" tone="accent" />
-          </a>
-        </div>
-
-        <div class="project-card__overlay-bottom">
           <span class="project-card__client">{{ props.project.client }}</span>
-          <h3 class="project-card__title">{{ props.project.title }}</h3>
-          <p class="project-card__description project-card__description--overlay">
-            {{ props.project.description }}
-          </p>
-
-          <div class="project-card__stacks">
-            <BaseBadge
-              v-for="tech in props.project.stacks"
-              :key="tech"
-              :label="tech"
-              variant="default"
-              class="project-card__tag"
-            />
-          </div>
         </div>
+
+        <h3 class="project-card__title">{{ props.project.title }}</h3>
+        <p class="project-card__description">{{ props.project.description }}</p>
+      </div>
+
+      <div class="project-card__footer">
+        <div class="project-card__stacks">
+          <BaseBadge
+            v-for="tech in props.project.stacks"
+            :key="tech"
+            :label="tech"
+            variant="default"
+            class="project-card__tag"
+          />
+        </div>
+
+        <a
+          v-if="hasUrl"
+          :href="props.project.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="project-card__action"
+          :data-cursor-label="actionLabel"
+        >
+          <span>{{ actionLabel }}</span>
+          <BaseIcon :name="ICON_NAMES.ARROW_UP_RIGHT" size="sm" tone="accent" />
+        </a>
       </div>
     </template>
 
@@ -99,6 +97,22 @@ const coverDotClass = computed<string>(
           <span :class="coverDotClass" aria-hidden="true" />
         </div>
         <span class="project-card__cover-label">{{ props.project.coverLabel }}</span>
+
+        <div
+          v-if="props.project.coverLabel?.toLowerCase().includes('rag')"
+          class="project-card__pipeline"
+          aria-hidden="true"
+        >
+          <span class="project-card__pipeline-node">Query</span>
+          <span class="project-card__pipeline-track">
+            <span class="project-card__pipeline-pulse" />
+          </span>
+          <span class="project-card__pipeline-node project-card__pipeline-node--core">RAG</span>
+          <span class="project-card__pipeline-track">
+            <span class="project-card__pipeline-pulse project-card__pipeline-pulse--delayed" />
+          </span>
+          <span class="project-card__pipeline-node">Guardrails</span>
+        </div>
       </div>
 
       <div class="project-card__body">
@@ -166,83 +180,30 @@ const coverDotClass = computed<string>(
     background-color $transition-fast;
 
   &:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     border-color: $color-border-hover;
-    background-color: $color-bg-surface-hover-soft;
+    background-color: $color-bg-surface-hover;
+
+    .project-card__media-image {
+      transform: scale(1.02);
+    }
   }
 
-  &--has-banner {
-    justify-content: flex-end;
-  }
-
-  &--has-banner.project-card--compact {
-    min-height: $pin-min-height-compact;
-  }
-
-  &--has-banner.project-card--medium {
-    min-height: $pin-min-height-medium;
-  }
-
-  &--has-banner.project-card--tall {
-    min-height: $pin-min-height-tall;
-  }
-
-  &__bg-layer {
-    position: absolute;
-    inset: -12% 0;
+  &__media {
+    position: relative;
     width: 100%;
-    height: 124%;
-    will-change: transform;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid $color-border-subtle;
+    background-color: $color-bg-canvas;
   }
 
-  &__bg-image {
+  &__media-image {
     width: 100%;
     height: 100%;
+    display: block;
     object-fit: cover;
-    object-position: center;
-    transform: scale(1);
     transition: transform $transition-smooth;
-    will-change: transform;
-  }
-
-  &:hover &__bg-image {
-    transform: scale(1.05);
-  }
-
-  &__scrim {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      180deg,
-      $color-banner-scrim-top 0%,
-      $color-banner-scrim-mid 52%,
-      $color-banner-scrim-bottom 100%
-    );
-    pointer-events: none;
-  }
-
-  &__overlay {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    flex: 1;
-    gap: $space-6;
-    padding: $space-5;
-  }
-
-  &__overlay-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: $space-2;
-  }
-
-  &__overlay-bottom {
-    display: flex;
-    flex-direction: column;
-    gap: $space-2;
   }
 
   &__cover {
@@ -299,6 +260,59 @@ const coverDotClass = computed<string>(
     font-size: $font-size-2xs;
     letter-spacing: 0.08em;
     color: $color-text-muted;
+  }
+
+  &__pipeline {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    margin-top: $space-1;
+  }
+
+  &__pipeline-node {
+    font-family: $font-mono;
+    font-size: 0.625rem;
+    color: $color-text-secondary;
+    padding: 0.125rem $space-2;
+    border: 1px solid $color-border-subtle;
+    border-radius: $radius-sm;
+    background-color: $color-bg-surface;
+
+    &--core {
+      color: $color-text-primary;
+      border-color: $color-border-hover;
+    }
+  }
+
+  &__pipeline-track {
+    position: relative;
+    flex: 1;
+    height: 1px;
+    background-color: $color-border-subtle;
+    overflow: hidden;
+  }
+
+  &__pipeline-pulse {
+    position: absolute;
+    top: -1px;
+    left: -30%;
+    width: 30%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, $color-status-online, transparent);
+    animation: pipeline-flow 2.8s ease-in-out infinite;
+
+    &--delayed {
+      animation-delay: 1.4s;
+    }
+  }
+
+  @keyframes pipeline-flow {
+    0% {
+      left: -30%;
+    }
+    100% {
+      left: 110%;
+    }
   }
 
   &__body {

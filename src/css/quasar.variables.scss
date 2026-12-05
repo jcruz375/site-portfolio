@@ -1,46 +1,46 @@
 // Quasar Sass (& SCSS) Variables
 // --------------------------------------------------
 
-$primary: #38bdf8;
-$secondary: #34d399;
+$primary: #fafafa;
+$secondary: #10b981;
 $accent: #f59e0b;
 
-$dark: #111827;
-$dark-page: #0b0f17;
+$dark: #111114;
+$dark-page: #09090b;
 
-$positive: #34d399;
+$positive: #10b981;
 $negative: #ef4444;
-$info: #38bdf8;
+$info: #a1a1aa;
 $warning: #f59e0b;
 
-// Design System Tokens (SPEC.md)
+// Design System Tokens (Technical Editorial)
 // Colors
-$color-bg-canvas: #0b0f17;
-$color-bg-surface: #111827;
-$color-bg-surface-hover: #161f33;
-$color-border-subtle: #1f2937;
-$color-border-hover: rgba(56, 189, 248, 0.4);
-$color-text-primary: #f3f4f6;
-$color-text-secondary: #9ca3af;
-$color-text-muted: #6b7280;
-$color-accent-primary: #38bdf8;
-$color-accent-primary-soft: rgba(56, 189, 248, 0.12);
-$color-accent-primary-border: rgba(56, 189, 248, 0.3);
+$color-bg-canvas: #09090b;
+$color-bg-surface: #111114;
+$color-bg-surface-hover: #18181b;
+$color-border-subtle: #27272a;
+$color-border-hover: #3f3f46;
+$color-text-primary: #fafafa;
+$color-text-secondary: #a1a1aa;
+$color-text-muted: #71717a;
+$color-accent-primary: #fafafa;
+$color-accent-primary-soft: rgba(250, 250, 250, 0.08);
+$color-accent-primary-border: rgba(250, 250, 250, 0.22);
 $color-accent-warm: #f59e0b;
-$color-accent-warm-soft: rgba(245, 158, 11, 0.12);
-$color-accent-warm-border: rgba(245, 158, 11, 0.3);
-$color-status-online: #34d399;
-$color-status-online-soft: rgba(52, 211, 153, 0.12);
-$color-status-online-border: rgba(52, 211, 153, 0.3);
-$color-bg-canvas-muted: rgba(11, 15, 23, 0.6);
-$color-bg-surface-hover-soft: rgba(22, 31, 51, 0.72);
-$color-editorial-index: rgba(56, 189, 248, 0.12);
-$color-grid-pattern: rgba(156, 163, 175, 0.08);
-$color-cursor-bg: rgba(17, 24, 39, 0.92);
-$color-banner-scrim-top: rgba(11, 15, 23, 0.25);
-$color-banner-scrim-mid: rgba(11, 15, 23, 0.72);
-$color-banner-scrim-bottom: rgba(11, 15, 23, 0.95);
-$color-banner-tag-bg: rgba(11, 15, 23, 0.72);
+$color-accent-warm-soft: rgba(245, 158, 11, 0.1);
+$color-accent-warm-border: rgba(245, 158, 11, 0.25);
+$color-status-online: #10b981;
+$color-status-online-soft: rgba(16, 185, 129, 0.1);
+$color-status-online-border: rgba(16, 185, 129, 0.25);
+$color-bg-canvas-muted: rgba(9, 9, 11, 0.72);
+$color-bg-surface-hover-soft: rgba(24, 24, 27, 0.85);
+$color-editorial-index: rgba(250, 250, 250, 0.05);
+$color-grid-pattern: rgba(161, 161, 170, 0.06);
+$color-cursor-bg: rgba(17, 17, 20, 0.94);
+$color-banner-scrim-top: rgba(9, 9, 11, 0.1);
+$color-banner-scrim-mid: rgba(9, 9, 11, 0.55);
+$color-banner-scrim-bottom: rgba(9, 9, 11, 0.92);
+$color-banner-tag-bg: rgba(9, 9, 11, 0.82);
 
 // Pin Heights (Masonry rhythm)
 $pin-min-height-compact: 15.5rem;

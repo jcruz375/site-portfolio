@@ -13,13 +13,15 @@ const props = defineProps<IBaseSectionIndexProps>();
 <style scoped lang="scss">
 .base-section-index {
   font-family: $font-mono;
-  font-size: $font-size-editorial;
-  font-weight: 700;
+  font-size: $font-size-xs;
+  font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.04em;
-  color: $color-editorial-index;
+  letter-spacing: 0.08em;
+  color: $color-text-muted;
+  border: 1px solid $color-border-subtle;
+  border-radius: $radius-sm;
+  padding: $space-1 $space-2;
   user-select: none;
   pointer-events: none;
-  will-change: transform;
 }
 </style>

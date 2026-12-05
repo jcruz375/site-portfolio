@@ -55,6 +55,11 @@ button {
   background: none;
   padding: 0;
   color: inherit;
+  transition: transform 120ms ease;
+
+  &:active {
+    transform: scale(0.98);
+  }
 }
 
 ::-webkit-scrollbar {

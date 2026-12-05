@@ -27,11 +27,12 @@ defineExpose({
   color: $color-text-primary;
 
   &__container {
+    width: 100%;
     max-width: $container-max-width;
     margin-inline: auto;
-    padding: $space-8 $space-4;
+    padding: $space-6 $space-4;
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: $space-8;
   }
 

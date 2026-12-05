@@ -1,12 +1,43 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
+import gsap from 'gsap';
 import { BaseCard, BaseSectionIndex } from '@/components/atoms';
 import { ProjectCard } from '@/components/molecules';
+import { MOTION_QUERIES } from '@/composables';
 import type { IProjectsSectionProps } from './props';
 
 const props = defineProps<IProjectsSectionProps>();
 
 const hasProjects = computed<boolean>(() => props.projects.length > 0);
+const masonryRef = ref<HTMLElement | null>(null);
+
+watch(
+  () => props.projects.map((p) => p.id).join(','),
+  async () => {
+    if (window.matchMedia(MOTION_QUERIES.REDUCED_MOTION).matches) {
+      return;
+    }
+    await nextTick();
+    const container = masonryRef.value;
+    if (!container) return;
+
+    const cards = container.querySelectorAll<HTMLElement>('.project-card');
+    if (!cards.length) return;
+
+    gsap.fromTo(
+      cards,
+      { y: 12, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.35,
+        stagger: 0.025,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+      },
+    );
+  },
+);
 </script>
 
 <template>
@@ -24,7 +55,7 @@ const hasProjects = computed<boolean>(() => props.projects.length > 0);
       <BaseSectionIndex :index="props.sectionIndex" class="projects-section__editorial" />
     </div>
 
-    <div v-if="hasProjects" class="projects-section__masonry">
+    <div v-if="hasProjects" ref="masonryRef" class="projects-section__masonry">
       <ProjectCard
         v-for="project in props.projects"
         :key="project.id"

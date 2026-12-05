@@ -360,6 +360,28 @@ const handleScrollToSection = (sectionId: TSectionId): void => {
     height: $space-2;
     border-radius: $radius-full;
     background-color: $color-status-online;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: $radius-full;
+      border: 1px solid $color-status-online;
+      opacity: 0;
+      animation: status-pulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+  }
+
+  @keyframes status-pulse {
+    0% {
+      transform: scale(0.8);
+      opacity: 0.7;
+    }
+    70%,
+    100% {
+      transform: scale(1.9);
+      opacity: 0;
+    }
   }
 
   &__status-text {
