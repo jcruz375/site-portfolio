@@ -132,8 +132,19 @@ const handleScrollToSection = (sectionId: TSectionId): void => {
   <aside class="the-sidebar">
     <BaseCard padding="md" class="the-sidebar__card">
       <div class="the-sidebar__identity">
-        <p class="the-sidebar__name">{{ t('sidebar.name') }}</p>
-        <p class="the-sidebar__role">{{ t('sidebar.role') }}</p>
+        <div class="the-sidebar__avatar">
+          <img
+            src="/assets/profile.jpg"
+            :alt="t('sidebar.name')"
+            class="the-sidebar__avatar-img"
+            width="56"
+            height="56"
+          />
+        </div>
+        <div class="the-sidebar__identity-text">
+          <p class="the-sidebar__name">{{ t('sidebar.name') }}</p>
+          <p class="the-sidebar__role">{{ t('sidebar.role') }}</p>
+        </div>
       </div>
 
       <div class="the-sidebar__meta">
@@ -302,8 +313,34 @@ const handleScrollToSection = (sectionId: TSectionId): void => {
 
   &__identity {
     display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: $space-3;
+  }
+
+  &__identity-text {
+    display: flex;
     flex-direction: column;
     gap: $space-1;
+    min-width: 0;
+  }
+
+  &__avatar {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 9999px;
+    overflow: hidden;
+    border: 2px solid $color-border-subtle;
+    background-color: $color-bg-canvas;
+  }
+
+  &__avatar-img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center 15%;
   }
 
   &__name {
