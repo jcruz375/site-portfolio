@@ -23,8 +23,8 @@
 - **Languages**: Portuguese (Native), English
 
 ## Canonical Pages & Contact
-- **Portfolio (PT-BR)**: https://joaovitorcruz-dev-verse.vercel.app/pt
-- **Portfolio (EN-US)**: https://joaovitorcruz-dev-verse.vercel.app/en
+- **Portfolio (PT-BR)**: https://imjoaovitorcruz.com.br/pt
+- **Portfolio (EN-US)**: https://imjoaovitorcruz.com.br/en
 - **GitHub**: https://github.com/jcruz375
 - **LinkedIn**: https://linkedin.com/in/joao-cruz375
 - **Email**: joaocruz375@gmail.com
