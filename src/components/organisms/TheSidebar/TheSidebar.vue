@@ -144,6 +144,7 @@ const handleScrollToSection = (sectionId: TSectionId): void => {
         <div class="the-sidebar__identity-text">
           <p class="the-sidebar__name">{{ t('sidebar.name') }}</p>
           <p class="the-sidebar__role">{{ t('sidebar.role') }}</p>
+          <p class="the-sidebar__timezone">GMT-3</p>
         </div>
       </div>
 
@@ -355,6 +356,13 @@ const handleScrollToSection = (sectionId: TSectionId): void => {
     font-size: $font-size-sm;
     font-weight: 500;
     color: $color-accent-primary;
+  }
+
+  &__timezone {
+    font-size: $font-size-xs;
+    font-weight: 500;
+    color: $color-text-muted;
+    letter-spacing: 0.04em;
   }
 
   &__meta {
