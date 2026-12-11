@@ -193,6 +193,7 @@ const handleScrollToSection = (sectionId: TSectionId): void => {
             <span>{{ t('sidebar.resumeEn') }}</span>
           </a>
         </div>
+
       </div>
     </BaseCard>
 
@@ -212,7 +213,7 @@ const handleScrollToSection = (sectionId: TSectionId): void => {
       </nav>
     </BaseCard>
 
-    <BaseCard padding="md" class="the-sidebar__card">
+    <BaseCard padding="md" class="the-sidebar__card the-sidebar__card--filters">
       <div class="the-sidebar__card-heading">
         <BaseIcon :name="ICON_NAMES.SLIDERS_HORIZONTAL" size="sm" tone="muted" />
         <span class="the-sidebar__section-label">{{ t('sidebar.filterTitle') }}</span>
@@ -305,6 +306,7 @@ const handleScrollToSection = (sectionId: TSectionId): void => {
   &__card {
     display: flex;
     flex-direction: column;
+    flex-shrink: 0;
     gap: $space-4;
 
     &--nav {
@@ -640,24 +642,49 @@ const handleScrollToSection = (sectionId: TSectionId): void => {
 @media (min-width: $breakpoint-lg) {
   .the-sidebar {
     position: sticky;
-    top: $space-10;
+    top: $space-6;
     align-self: start;
+    gap: $space-3;
 
     &__card {
+      gap: $space-2-5;
+      padding: $space-3 $space-4;
+
       &--nav {
         display: flex;
       }
     }
 
+    &__nav,
+    &__links {
+      gap: $space-1;
+    }
+
     &__filters {
-      flex-direction: column;
+      flex-direction: row;
+      flex-wrap: wrap;
       overflow-x: visible;
       padding-bottom: 0;
+      gap: $space-2;
+    }
+
+    &__filter-btn {
+      width: auto;
     }
 
     &__filter-dot {
       display: inline-block;
     }
+  }
+}
+
+.the-sidebar__card--filters {
+  display: none;
+}
+
+@media (min-width: $breakpoint-lg) {
+  .the-sidebar__card--filters {
+    display: flex;
   }
 }
 

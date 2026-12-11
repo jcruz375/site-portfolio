@@ -7,6 +7,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { BaseCustomCursor, BaseScrollProgress } from '@/components/atoms';
 import { PortfolioTemplate } from '@/components/templates';
 import {
+  CommandPalette,
   EducationSection,
   ExperienceSection,
   HeroSection,
@@ -38,6 +39,7 @@ const portfolioStore = usePortfolioStore();
 const { ACTIVE_FILTER, CURRENT_LOCALE } = storeToRefs(portfolioStore);
 
 const pageContainerRef = ref<HTMLElement | null>(null);
+const isCommandPaletteOpen = ref<boolean>(false);
 const { refreshParallax } = useGsapParallax(pageContainerRef);
 
 const activeMessages = computed(() => i18n.messages.value[CURRENT_LOCALE.value]);
@@ -214,10 +216,18 @@ watch([ACTIVE_FILTER, CURRENT_LOCALE], (): void => {
       <template #overlay>
         <BaseScrollProgress />
         <BaseCustomCursor />
+        <CommandPalette
+          v-model="isCommandPaletteOpen"
+          :locale="CURRENT_LOCALE"
+          @change-locale="handleChangeLocale"
+        />
       </template>
 
       <template #sidebar>
-        <TheSidebar @change-locale="handleChangeLocale" />
+        <TheSidebar
+          @change-locale="handleChangeLocale"
+          @open-command-palette="isCommandPaletteOpen = true"
+        />
       </template>
 
       <HeroSection

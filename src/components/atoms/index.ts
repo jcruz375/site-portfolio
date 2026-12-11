@@ -4,6 +4,7 @@ export { default as BaseCard } from './BaseCard/BaseCard.vue';
 export { default as BaseScrollProgress } from './BaseScrollProgress/BaseScrollProgress.vue';
 export { default as BaseCustomCursor } from './BaseCustomCursor/BaseCustomCursor.vue';
 export { default as BaseSectionIndex } from './BaseSectionIndex/BaseSectionIndex.vue';
+export { default as BaseHeroCanvas } from './BaseHeroCanvas/BaseHeroCanvas.vue';
 export { ICON_NAMES } from './BaseIcon/constants';
 export type { TIconName } from './BaseIcon/constants';
 export type { IBaseIconProps, TBaseIconSize, TBaseIconTone } from './BaseIcon/props';

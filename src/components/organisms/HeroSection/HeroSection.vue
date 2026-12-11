@@ -1,15 +1,95 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import gsap from 'gsap';
-import { BaseBadge, BaseCard, BaseSectionIndex } from '@/components/atoms';
+import { BaseBadge, BaseCard, BaseHeroCanvas, BaseSectionIndex } from '@/components/atoms';
 import { MetricCard } from '@/components/molecules';
 import { MOTION_QUERIES } from '@/composables';
 import type { IHeroSectionProps } from './props';
 
 const props = defineProps<IHeroSectionProps>();
 const heroRef = ref<HTMLElement | null>(null);
+const mouseX = ref<number>(0);
+const mouseY = ref<number>(0);
+const displayTagline = ref<string>(props.tagline);
+
+const SCRAMBLE_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_-#';
+let scrambleRafId: number | null = null;
+
+const runTaglineScramble = (targetText: string): void => {
+  if (typeof window === 'undefined') {
+    displayTagline.value = targetText;
+    return;
+  }
+  if (window.matchMedia(MOTION_QUERIES.REDUCED_MOTION).matches) {
+    displayTagline.value = targetText;
+    return;
+  }
+  if (scrambleRafId !== null) {
+    window.cancelAnimationFrame(scrambleRafId);
+    scrambleRafId = null;
+  }
+
+  let frame = 0;
+  const totalFrames = Math.max(18, targetText.length * 1.4);
+
+  const step = (): void => {
+    frame += 1;
+    const progress = frame / totalFrames;
+    const resolvedCount = Math.floor(progress * targetText.length);
+
+    let next = '';
+    for (let i = 0; i < targetText.length; i += 1) {
+      const ch = targetText[i] ?? '';
+      if (ch === ' ' || i < resolvedCount) {
+        next += ch;
+      } else {
+        next += SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)] ?? ch;
+      }
+    }
+    displayTagline.value = next;
+
+    if (frame < totalFrames) {
+      scrambleRafId = window.requestAnimationFrame(step);
+    } else {
+      displayTagline.value = targetText;
+      scrambleRafId = null;
+    }
+  };
+
+  scrambleRafId = window.requestAnimationFrame(step);
+};
+
+const handleHeroMouseMove = (event: MouseEvent): void => {
+  const el = heroRef.value;
+  if (!el) return;
+  const rect = el.getBoundingClientRect();
+  if (rect.width === 0 || rect.height === 0) return;
+  mouseX.value = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+  mouseY.value = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+};
+
+const handleHeroMouseLeave = (): void => {
+  mouseX.value = 0;
+  mouseY.value = 0;
+};
+
+watch(
+  () => props.tagline,
+  (nextTagline) => {
+    runTaglineScramble(nextTagline);
+  },
+);
+
+onBeforeUnmount(() => {
+  if (scrambleRafId !== null && typeof window !== 'undefined') {
+    window.cancelAnimationFrame(scrambleRafId);
+    scrambleRafId = null;
+  }
+});
 
 onMounted(() => {
+  runTaglineScramble(props.tagline);
+
   if (window.matchMedia(MOTION_QUERIES.REDUCED_MOTION).matches) {
     return;
   }
@@ -54,7 +134,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div ref="heroRef">
+  <div ref="heroRef" @mousemove="handleHeroMouseMove" @mouseleave="handleHeroMouseLeave">
     <BaseCard
       :id="props.sectionId"
       tag="section"
@@ -62,10 +142,11 @@ onMounted(() => {
       aria-labelledby="hero-heading"
       class="hero-section"
     >
+      <BaseHeroCanvas :mouse-x="mouseX" :mouse-y="mouseY" />
       <div class="hero-section__top">
         <div class="hero-section__content">
           <span class="hero-section__eyebrow" data-hero-enter>{{ props.sectionIndex }} — {{ props.eyebrow }}</span>
-          <p class="hero-section__tagline" data-hero-enter>{{ props.tagline }}</p>
+          <p class="hero-section__tagline" data-hero-enter>{{ displayTagline }}</p>
           <h1 id="hero-heading" class="hero-section__headline" data-hero-enter>{{ props.headline }}</h1>
           <p class="hero-section__summary" data-hero-enter>{{ props.summary }}</p>
         </div>
@@ -104,6 +185,8 @@ onMounted(() => {
   overflow: hidden;
 
   &__top {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;

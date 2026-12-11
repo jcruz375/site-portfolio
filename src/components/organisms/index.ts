@@ -4,6 +4,7 @@ export { default as ProjectsSection } from './ProjectsSection/ProjectsSection.vu
 export { default as ExperienceSection } from './ExperienceSection/ExperienceSection.vue';
 export { default as StackSection } from './StackSection/StackSection.vue';
 export { default as EducationSection } from './EducationSection/EducationSection.vue';
+export { default as CommandPalette } from './CommandPalette/CommandPalette.vue';
 export type { ISidebarFilterItem, ITheSidebarEmits } from './TheSidebar/props';
 export type { IHeroSectionProps } from './HeroSection/props';
 export type { IProjectsSectionProps } from './ProjectsSection/props';

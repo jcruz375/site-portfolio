@@ -5,5 +5,7 @@ export interface IBaseCardProps {
   variant?: TBaseCardVariant;
   padding?: TBaseCardPadding;
   isHoverable?: boolean;
+  hasSpotlight?: boolean;
+  hasTilt?: boolean;
   tag?: 'div' | 'section' | 'article';
 }

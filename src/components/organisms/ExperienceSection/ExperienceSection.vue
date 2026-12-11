@@ -1,12 +1,50 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { BaseCard, BaseSectionIndex } from '@/components/atoms';
 import { ExperienceCard } from '@/components/molecules';
+import { MOTION_QUERIES } from '@/composables';
 import type { IExperienceSectionProps } from './props';
 
 const props = defineProps<IExperienceSectionProps>();
 
+const timelineRef = ref<HTMLElement | null>(null);
+const timelineFillRef = ref<HTMLElement | null>(null);
+let gsapContext: gsap.Context | null = null;
+
 const hasExperiences = computed<boolean>(() => props.experiences.length > 0);
+
+onMounted(() => {
+  if (typeof window === 'undefined') return;
+  if (window.matchMedia(MOTION_QUERIES.REDUCED_MOTION).matches) return;
+  if (!timelineRef.value || !timelineFillRef.value) return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  gsapContext = gsap.context(() => {
+    gsap.fromTo(
+      timelineFillRef.value,
+      { scaleY: 0 },
+      {
+        scaleY: 1,
+        ease: 'none',
+        transformOrigin: 'top center',
+        scrollTrigger: {
+          trigger: timelineRef.value,
+          start: 'top 75%',
+          end: 'bottom 70%',
+          scrub: 0.4,
+        },
+      },
+    );
+  }, timelineRef.value);
+});
+
+onBeforeUnmount(() => {
+  gsapContext?.revert();
+  gsapContext = null;
+});
 </script>
 
 <template>
@@ -23,13 +61,23 @@ const hasExperiences = computed<boolean>(() => props.experiences.length > 0);
       <BaseSectionIndex :index="props.sectionIndex" class="experience-section__editorial" />
     </div>
 
-    <div v-if="hasExperiences" class="experience-section__list">
-      <ExperienceCard
-        v-for="experience in props.experiences"
-        :key="experience.id"
-        :experience="experience"
-        :cursor-label="props.cursorLabel"
-      />
+    <div v-if="hasExperiences" ref="timelineRef" class="experience-section__timeline">
+      <div class="experience-section__timeline-track" aria-hidden="true">
+        <div ref="timelineFillRef" class="experience-section__timeline-fill" />
+      </div>
+      <div class="experience-section__list">
+        <div
+          v-for="experience in props.experiences"
+          :key="experience.id"
+          class="experience-section__item"
+        >
+          <span class="experience-section__node" aria-hidden="true" />
+          <ExperienceCard
+            :experience="experience"
+            :cursor-label="props.cursorLabel"
+          />
+        </div>
+      </div>
     </div>
 
     <BaseCard v-else padding="md" class="experience-section__empty">
@@ -77,10 +125,49 @@ const hasExperiences = computed<boolean>(() => props.experiences.length > 0);
     display: none;
   }
 
+  &__timeline {
+    position: relative;
+    padding-left: $space-5;
+  }
+
+  &__timeline-track {
+    position: absolute;
+    left: 5px;
+    top: $space-4;
+    bottom: $space-4;
+    width: 2px;
+    background-color: $color-border-subtle;
+    border-radius: $radius-full;
+    overflow: hidden;
+  }
+
+  &__timeline-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, $color-status-online 0%, $color-accent-primary 100%);
+    transform-origin: top center;
+  }
+
   &__list {
     display: flex;
     flex-direction: column;
     gap: $space-5;
+  }
+
+  &__item {
+    position: relative;
+  }
+
+  &__node {
+    position: absolute;
+    left: calc(-#{$space-5} + 1px);
+    top: $space-6;
+    width: 10px;
+    height: 10px;
+    border-radius: $radius-full;
+    background-color: $color-bg-canvas;
+    border: 2px solid $color-status-online;
+    z-index: 1;
   }
 
   &__empty {

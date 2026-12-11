@@ -1,12 +1,41 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue';
+import { storeToRefs } from 'pinia';
+import { useI18n } from 'vue-i18n';
 import gsap from 'gsap';
-import { BaseCard, BaseSectionIndex } from '@/components/atoms';
+import { BaseCard, BaseIcon, BaseSectionIndex, ICON_NAMES } from '@/components/atoms';
 import { ProjectCard } from '@/components/molecules';
 import { MOTION_QUERIES } from '@/composables';
+import { usePortfolioStore } from '@/stores/portfolio';
+import { STACK_FILTERS } from '@/stores/portfolio/constants';
+import type { TStackFilterKey } from '@/stores/portfolio/props';
 import type { IProjectsSectionProps } from './props';
 
 const props = defineProps<IProjectsSectionProps>();
+
+const { t } = useI18n();
+const portfolioStore = usePortfolioStore();
+const { ACTIVE_FILTER } = storeToRefs(portfolioStore);
+
+const filterOptions = computed(() => {
+  const entries: Array<{ key: TStackFilterKey; label: string }> = [
+    { key: STACK_FILTERS.ALL, label: t('sidebar.filters.all') },
+    { key: STACK_FILTERS.VUE, label: t('sidebar.filters.vue') },
+    { key: STACK_FILTERS.REACT, label: t('sidebar.filters.react') },
+    { key: STACK_FILTERS.LARAVEL, label: t('sidebar.filters.laravel') },
+    { key: STACK_FILTERS.NODE, label: t('sidebar.filters.node') },
+  ];
+
+  return entries.map((entry) => ({
+    key: entry.key,
+    label: entry.label,
+    isActive: ACTIVE_FILTER.value === entry.key,
+  }));
+});
+
+const handleSelectFilter = (filterKey: TStackFilterKey): void => {
+  portfolioStore.SET_ACTIVE_FILTER(filterKey);
+};
 
 const hasProjects = computed<boolean>(() => props.projects.length > 0);
 const masonryRef = ref<HTMLElement | null>(null);
@@ -55,6 +84,32 @@ watch(
       <BaseSectionIndex :index="props.sectionIndex" class="projects-section__editorial" />
     </div>
 
+    <div class="projects-section__mobile-filters">
+      <div class="projects-section__mobile-filters-header">
+        <BaseIcon :name="ICON_NAMES.SLIDERS_HORIZONTAL" size="sm" tone="muted" />
+        <span class="projects-section__mobile-filters-label">{{ t('sidebar.filterTitle') }}</span>
+      </div>
+      <div class="projects-section__mobile-filters-list">
+        <button
+          v-for="filter in filterOptions"
+          :key="filter.key"
+          type="button"
+          :class="[
+            'projects-section__mobile-filter-btn',
+            filter.isActive ? 'projects-section__mobile-filter-btn--active' : '',
+          ]"
+          @click="handleSelectFilter(filter.key)"
+        >
+          <span>{{ filter.label }}</span>
+          <span
+            v-if="filter.isActive"
+            class="projects-section__mobile-filter-dot"
+            aria-hidden="true"
+          />
+        </button>
+      </div>
+    </div>
+
     <div v-if="hasProjects" ref="masonryRef" class="projects-section__masonry">
       <ProjectCard
         v-for="project in props.projects"
@@ -85,6 +140,73 @@ watch(
     justify-content: space-between;
     gap: $space-4;
     padding-inline: $space-1;
+  }
+
+  &__mobile-filters {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    padding: $space-3;
+    background-color: $color-bg-surface;
+    border: 1px solid $color-border-subtle;
+    border-radius: $radius-xl;
+  }
+
+  &__mobile-filters-header {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  &__mobile-filters-label {
+    font-family: $font-mono;
+    font-size: $font-size-2xs;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $color-text-muted;
+  }
+
+  &__mobile-filters-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+
+  &__mobile-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-1;
+    padding: $space-1 $space-2-5;
+    border-radius: $radius-full;
+    border: 1px solid $color-border-subtle;
+    background-color: $color-bg-canvas;
+    color: $color-text-secondary;
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    cursor: pointer;
+    transition:
+      background-color $transition-fast,
+      border-color $transition-fast,
+      color $transition-fast;
+
+    &--active {
+      background-color: $color-accent-primary-soft;
+      border-color: $color-accent-primary-border;
+      color: $color-text-primary;
+    }
+  }
+
+  &__mobile-filter-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: $radius-full;
+    background-color: $color-status-online;
+  }
+
+  @media (min-width: $breakpoint-lg) {
+    &__mobile-filters {
+      display: none;
+    }
   }
 
   &__heading-group {
